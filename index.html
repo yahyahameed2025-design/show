@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OfficeFinder - مستكشف المكاتب التجارية في البحرين</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="البحث عن أفضل المكاتب التجارية ومساحات العمل المشتركة في البحرين. مكتبك المثالي بأسعار مناسبة وفي أرقى المواقع مثل ضاحية السيف، المنامة، والمنطقة الدبلوماسية.">
+    <meta name="keywords"
+        content="مكتب للذكر، مكاتب للايجار البحرين، مكتب السيف، عقارات تجارية البحرين، مساحات عمل مشتركة، المنامة، المنطقة الدبلوماسية">
+    <meta name="author" content="OfficeFinder">
+
+    <!-- Link Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Ambient Glowing Background Elements -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Splash Screen overlay -->
+    <div class="splash-overlay" id="splash-overlay"></div>
+
+    <!-- Header & Navbar -->
+    <header>
+        <div class="header-container">
+            <div class="brand-wrapper">
+                <!-- SVG Logo (Starts centered, then animates to top right) -->
+                <svg class="logo-img" viewBox="0 0 100 100" id="brand-logo" alt="Logo">
+                    <circle cx="50" cy="50" r="48" class="logo-circle" />
+                    <!-- Teardrop/Speech-bubble Yellow shape pointing bottom-right -->
+                    <path d="M 50 25 A 24 24 0 0 0 26 49 A 24 24 0 0 0 50 73 L 74 73 L 74 49 A 24 24 0 0 0 50 25 Z"
+                        class="logo-yellow-shape" />
+                    <!-- White Pin pointer shape pointing straight down -->
+                    <path
+                        d="M 50 35 C 45.5 35 41.5 39 41.5 44 C 41.5 49 50 56.5 50 56.5 C 50 56.5 58.5 49 58.5 44 C 58.5 39 54.5 35 50 35 Z"
+                        class="logo-white-pin" />
+                    <!-- Yellow inner pin circle -->
+                    <circle cx="50" cy="44" r="3.5" class="logo-pin-hole" />
+                </svg>
+
+                <div class="brand-text-wrapper">
+                    <span class="brand-name">officecfinder</span>
+                    <p class="brand-slogan">نهدف إلى توفير أفضل الخيارات التجارية التي تلبي احتياجات جميع عملائنا</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title" id="main-heading">ابحث عن مساحتك الإدارية المثالية</h1>
+            <p class="hero-subtitle">استكشف مكاتب ومقرات تجارية مجهزة بالكامل للشركات والمؤسسات الناشئة في جميع محافظات مملكة البحرين.</p>
+
+            <!-- Explore Button -->
+            <button class="explore-btn" id="explore-btn">استكشاف المكاتب</button>
+        </section>
+
+        <!-- Active Filters Bar (Appears when search filter is active) -->
+        <div class="active-filters-bar" id="active-filters-bar" style="display: none;">
+            <span class="filters-info-text" id="filters-info-text"></span>
+            <button class="clear-filters-btn" id="clear-filters-btn">إلغاء التصفية</button>
+        </div>
+
+        <!-- Office Cards Gallery Title -->
+        <h2 class="gallery-section-title" id="gallery-title">معرض المساحات التجارية المتاحة</h2>
+
+        <!-- Office Cards Grid -->
+        <section class="office-grid" id="office-grid">
+            <!-- Rendered by JS -->
+        </section>
+    </main>
+
+    <!-- Search Modal Drawer (لوحة البحث) -->
+    <div class="search-modal" id="search-modal">
+        <div class="modal-card">
+            <!-- Close Modal -->
+            <button class="close-btn" id="close-modal-btn" aria-label="إغلاق">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <h3 class="modal-title">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                تصفية وخيارات البحث
+            </h3>
+
+            <!-- Region selection -->
+            <div class="form-group">
+                <span class="section-label">تحديد المنطقة التجارية (من قائمة منسدلة):</span>
+                <div class="custom-dropdown" id="region-dropdown">
+                    <div class="dropdown-trigger" id="dropdown-trigger">
+                        <span class="trigger-text" id="trigger-text">اختر المناطق...</span>
+                        <svg viewBox="0 0 24 24" class="arrow-icon">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="dropdown-menu-list" id="dropdown-menu-list">
+                        <label class="dropdown-option">
+                            <input type="checkbox" value="المنامة" class="region-checkbox">
+                            <span class="option-text">المنامة</span>
+                        </label>
+                        <label class="dropdown-option">
+                            <input type="checkbox" value="ضاحية السيف" class="region-checkbox">
+                            <span class="option-text">ضاحية السيف</span>
+                        </label>
+                        <label class="dropdown-option">
+                            <input type="checkbox" value="الجفير" class="region-checkbox">
+                            <span class="option-text">الجفير</span>
+                        </label>
+                        <label class="dropdown-option">
+                            <input type="checkbox" value="الرفاع" class="region-checkbox">
+                            <span class="option-text">الرفاع</span>
+                        </label>
+                        <label class="dropdown-option">
+                            <input type="checkbox" value="المنطقة الدبلوماسية" class="region-checkbox">
+                            <span class="option-text">المنطقة الدبلوماسية</span>
+                        </label>
+                        <label class="dropdown-option">
+                            <input type="checkbox" value="الحد" class="region-checkbox">
+                            <span class="option-text">الحد</span>
+                        </label>
+                        <label class="dropdown-option">
+                            <input type="checkbox" value="الحد" class="region-checkbox">
+                            <span class="option-text">العدلية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price selection -->
+            <div class="form-group">
+                <span class="section-label">تحديد السعر الشهري المطلوب (د.ب):</span>
+                <div class="price-inputs-container">
+                    <div class="price-input-wrapper">
+                        <label for="min-price">السعر الأدنى</label>
+                        <input type="number" id="min-price" class="price-field" placeholder="مثال: 200" min="0">
+                    </div>
+                    <div class="price-input-wrapper">
+                        <label for="max-price">السعر الأعلى</label>
+                        <input type="number" id="max-price" class="price-field" placeholder="مثال: 1000" min="0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Action Button -->
+            <button id="search-submit-btn" class="search-submit-btn" disabled>
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                بدء البحث وتحديث النتائج
+            </button>
+        </div>
+    </div>
+
+    <!-- Details Modal (نافذة عرض تفاصيل العقار) -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-card">
+            <!-- Close Modal -->
+            <button class="close-btn" id="close-details-btn" aria-label="إغلاق">&times;</button>
+
+            <!-- Gallery/Image slider -->
+            <div class="modal-gallery" id="modal-gallery">
+                <!-- Loaded dynamically -->
+            </div>
+
+            <div class="modal-info-body">
+                <h3 class="modal-info-title">تفاصيل المساحة التجارية</h3>
+                
+                <div class="info-rows-container">
+                    <div class="info-row">
+                        <span class="info-label">المنطقة:</span>
+                        <span class="info-value" id="detail-region">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">المساحة:</span>
+                        <span class="info-value" id="detail-space">- م²</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">السعر المطلوب:</span>
+                        <span class="info-value price" id="detail-price">- د.ب</span>
+                    </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="modal-actions">
+                    <a href="#" target="_blank" class="action-btn whatsapp-btn" id="btn-whatsapp">
+                        💬 تواصل عبر الواتساب
+                    </a>
+                    <button class="action-btn back-btn" id="btn-back-details">
+                        رجوع
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast message for dynamic alerts -->
+    <div class="toast-msg" id="toast-message">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--accent-yellow)" stroke-width="2.5">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+
+</html>
